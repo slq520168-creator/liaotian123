@@ -55,7 +55,10 @@
       "width": 768,
       "height": 1024,
       "pose": "回眸",
-      "previousPath": "assets/role-portraits/anime-fashion-velvet.webp"
+      "previousPath": "assets/role-portraits/anime-fashion-velvet.webp",
+      "additionalPaths": [
+        "assets/role-portraits/anime-extra-velvet.webp"
+      ]
     },
     {
       "path": "assets/role-portraits/anime-fashion-stage.webp",
@@ -120,7 +123,10 @@
       "width": 768,
       "height": 1024,
       "pose": "侧身仰望",
-      "previousPath": "assets/role-portraits/anime-fashion-coast.webp"
+      "previousPath": "assets/role-portraits/anime-fashion-coast.webp",
+      "additionalPaths": [
+        "assets/role-portraits/anime-extra-coast.webp"
+      ]
     },
     {
       "path": "assets/role-portraits/anime-angle-mika.webp",
@@ -131,7 +137,10 @@
       "width": 768,
       "height": 1024,
       "pose": "斜靠侧视",
-      "previousPath": "assets/role-portraits/anime-fashion-mika.webp"
+      "previousPath": "assets/role-portraits/anime-fashion-mika.webp",
+      "additionalPaths": [
+        "assets/role-portraits/anime-extra-mika.webp"
+      ]
     },
     {
       "path": "assets/role-portraits/anime-angle-qipao.webp",
@@ -142,7 +151,10 @@
       "width": 768,
       "height": 1024,
       "pose": "左侧低头",
-      "previousPath": "assets/role-portraits/anime-fashion-qipao.webp"
+      "previousPath": "assets/role-portraits/anime-fashion-qipao.webp",
+      "additionalPaths": [
+        "assets/role-portraits/anime-extra-qipao.webp"
+      ]
     },
     {
       "path": "assets/role-portraits/anime-angle-punk.webp",
@@ -153,7 +165,10 @@
       "width": 768,
       "height": 1024,
       "pose": "蹲姿仰视",
-      "previousPath": "assets/role-portraits/anime-fashion-punk.webp"
+      "previousPath": "assets/role-portraits/anime-fashion-punk.webp",
+      "additionalPaths": [
+        "assets/role-portraits/anime-extra-punk.webp"
+      ]
     },
     {
       "path": "assets/role-portraits/anime-angle-sapphire.webp",
@@ -164,7 +179,76 @@
       "width": 768,
       "height": 1024,
       "pose": "仰头倚靠",
-      "previousPath": "assets/role-portraits/anime-fashion-sapphire.webp"
+      "previousPath": "assets/role-portraits/anime-fashion-sapphire.webp",
+      "additionalPaths": [
+        "assets/role-portraits/anime-extra-sapphire.webp"
+      ]
+    },
+    {
+      "path": "assets/role-portraits/anime-extra-velvet.webp",
+      "character": "anime_fashion_velvet",
+      "age": 32,
+      "gitBlob": "0a741f3d365d05d81d342a20c3c72b02c4d746ca",
+      "generator": "OpenAI image generation",
+      "source": "original six-panel artwork transferred through Google Drive",
+      "width": 352,
+      "height": 704,
+      "pose": "独立场景与服装"
+    },
+    {
+      "path": "assets/role-portraits/anime-extra-coast.webp",
+      "character": "anime_fashion_coast",
+      "age": 29,
+      "gitBlob": "7d016e887a26f7667d9455da5ed5b01ac051c703",
+      "generator": "OpenAI image generation",
+      "source": "original six-panel artwork transferred through Google Drive",
+      "width": 352,
+      "height": 704,
+      "pose": "独立场景与服装"
+    },
+    {
+      "path": "assets/role-portraits/anime-extra-mika.webp",
+      "character": "anime_fashion_mika",
+      "age": 28,
+      "gitBlob": "d07ead1b90a9bb1ef15050c046b13c5861f1a91b",
+      "generator": "OpenAI image generation",
+      "source": "original six-panel artwork transferred through Google Drive",
+      "width": 352,
+      "height": 704,
+      "pose": "独立场景与服装"
+    },
+    {
+      "path": "assets/role-portraits/anime-extra-qipao.webp",
+      "character": "anime_fashion_qipao",
+      "age": 32,
+      "gitBlob": "eae19b05bbd2e3f54dbc8054ce31b6bf4ca09516",
+      "generator": "OpenAI image generation",
+      "source": "original six-panel artwork transferred through Google Drive",
+      "width": 352,
+      "height": 704,
+      "pose": "独立场景与服装"
+    },
+    {
+      "path": "assets/role-portraits/anime-extra-punk.webp",
+      "character": "anime_fashion_punk",
+      "age": 27,
+      "gitBlob": "eb5d2b9e1b55d96a91c085cbcf3091210bfad54d",
+      "generator": "OpenAI image generation",
+      "source": "original six-panel artwork transferred through Google Drive",
+      "width": 352,
+      "height": 704,
+      "pose": "独立场景与服装"
+    },
+    {
+      "path": "assets/role-portraits/anime-extra-sapphire.webp",
+      "character": "anime_fashion_sapphire",
+      "age": 34,
+      "gitBlob": "313732def5d562f72143407101bdcad03b3fcfd7",
+      "generator": "OpenAI image generation",
+      "source": "original six-panel artwork transferred through Google Drive",
+      "width": 352,
+      "height": 704,
+      "pose": "独立场景与服装"
     }
   ]
 }
