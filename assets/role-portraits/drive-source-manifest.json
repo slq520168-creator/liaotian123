@@ -1,0 +1,73 @@
+{
+  "source": "User-supplied Google Drive character references; visual role assets, not claims of real-person identity. Source markings retained.",
+  "roles": {
+    "tangli": [
+      {
+        "path": "assets/role-portraits/drive-tangli-1.webp",
+        "sourceFile": "936D52C1-897C-4C8A-81C2-D044C268077A.png",
+        "gitBlob": "8cfb127756ed64247f2f12c6222f648702370c43",
+        "width": 1080,
+        "height": 1440,
+        "style": "花店"
+      },
+      {
+        "path": "assets/role-portraits/drive-tangli-2.webp",
+        "sourceFile": "6E22F161-B4A8-4151-BF7E-6355F302C13D.png",
+        "gitBlob": "8c25fff9995e234b47d3c5d95400b4f6a84b3fed",
+        "width": 1080,
+        "height": 1440,
+        "style": "海滨"
+      },
+      {
+        "path": "assets/role-portraits/drive-tangli-3.webp",
+        "sourceFile": "6164C93F-CBE4-4C30-8376-9A169BE3F757.png",
+        "gitBlob": "6f4245c8cb05c7f21914779f90ef8063304a34ff",
+        "width": 1080,
+        "height": 1440,
+        "style": "夜景礼服"
+      },
+      {
+        "path": "assets/role-portraits/drive-tangli-4.webp",
+        "sourceFile": "29A14F93-8F90-4ED7-81C6-F1C98A4885AD.png",
+        "gitBlob": "3553e9e5f93f4a304f8095b6e1f26a25750accd6",
+        "width": 1080,
+        "height": 1440,
+        "style": "复古室内"
+      },
+      {
+        "path": "assets/role-portraits/drive-tangli-5.webp",
+        "sourceFile": "0A473BDD-C20D-40F6-BFE8-21C5C2F2A556.png",
+        "gitBlob": "292eca7758319b08117c473080174c4c49182469",
+        "width": 1080,
+        "height": 1440,
+        "style": "银色时装"
+      }
+    ],
+    "wuyue": [
+      {
+        "path": "assets/role-portraits/drive-wuyue-1.webp",
+        "sourceFile": "IMG_2612.PNG",
+        "gitBlob": "a9f29f7577509105b1e8800e01acc1687f5ec76a",
+        "width": 960,
+        "height": 1440,
+        "style": "都市西装"
+      },
+      {
+        "path": "assets/role-portraits/drive-wuyue-2.webp",
+        "sourceFile": "IMG_2625.PNG",
+        "gitBlob": "3dfe6df6154fbc026a74a061319dc4b5d94ba26e",
+        "width": 960,
+        "height": 1440,
+        "style": "街头便装"
+      },
+      {
+        "path": "assets/role-portraits/drive-wuyue-3.webp",
+        "sourceFile": "IMG_2617.PNG",
+        "gitBlob": "c65b8c52de0a32e8f4095380cc1b16c12cc5efe4",
+        "width": 960,
+        "height": 1440,
+        "style": "晚宴礼服"
+      }
+    ]
+  }
+}
