@@ -126,6 +126,64 @@
         "height": 724,
         "style": "都市晚宴"
       }
+    ],
+    "xingye": [
+      {
+        "path": "assets/role-portraits/xingye.webp",
+        "sourceFile": "new-xingye-1.webp",
+        "source": "Original AI character artwork; transferred via private Google Drive",
+        "gitBlob": "c1a8822c54366358126f592e520deccbec633195",
+        "width": 339,
+        "height": 766,
+        "style": "天文台"
+      },
+      {
+        "path": "assets/role-portraits/xingye-style-2.webp",
+        "sourceFile": "new-xingye-2.webp",
+        "source": "Original AI character artwork; transferred via private Google Drive",
+        "gitBlob": "7e697a562f428a08f7d426322b4bb2c8b4de1ec2",
+        "width": 338,
+        "height": 766,
+        "style": "野外观星"
+      },
+      {
+        "path": "assets/role-portraits/xingye-style-3.webp",
+        "sourceFile": "new-xingye-3.webp",
+        "source": "Original AI character artwork; transferred via private Google Drive",
+        "gitBlob": "c0d8baecd9844fb9b7a31fb4d620e14b9d642ea7",
+        "width": 339,
+        "height": 766,
+        "style": "研究室"
+      }
+    ],
+    "yinyao": [
+      {
+        "path": "assets/role-portraits/yinyao.webp",
+        "sourceFile": "new-yinyao-1.webp",
+        "source": "Original AI character artwork; transferred via private Google Drive",
+        "gitBlob": "22aece727c7ed72e3cb4618aaf23d4f51429db16",
+        "width": 339,
+        "height": 766,
+        "style": "炼金工坊"
+      },
+      {
+        "path": "assets/role-portraits/yinyao-style-2.webp",
+        "sourceFile": "new-yinyao-2.webp",
+        "source": "Original AI character artwork; transferred via private Google Drive",
+        "gitBlob": "25ad80d26f72e176eaa8f88e20ed471453455802",
+        "width": 338,
+        "height": 766,
+        "style": "魔法图书馆"
+      },
+      {
+        "path": "assets/role-portraits/yinyao-style-3.webp",
+        "sourceFile": "new-yinyao-3.webp",
+        "source": "Original AI character artwork; transferred via private Google Drive",
+        "gitBlob": "68e33158e505512ee74fd176923dca1ed5ca35e7",
+        "width": 339,
+        "height": 766,
+        "style": "森林冒险"
+      }
     ]
   }
 }
