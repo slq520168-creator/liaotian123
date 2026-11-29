@@ -192,7 +192,8 @@ COLLECTION.push(...[
     "avatar": "assets/role-portraits/originals/neon_rina-1.webp",
     "portraitGallery": [
       "assets/role-portraits/originals/neon_rina-1.webp",
-      "assets/role-portraits/originals/neon_rina-2.webp"
+      "assets/role-portraits/originals/neon_rina-2.webp",
+      "assets/role-portraits/originals/neon_rina-3.webp"
     ],
     "style": "Original illustrated adult fictional character, locally hosted artwork"
   },
@@ -224,7 +225,8 @@ COLLECTION.push(...[
     "avatar": "assets/role-portraits/originals/jazz_zelia-1.webp",
     "portraitGallery": [
       "assets/role-portraits/originals/jazz_zelia-1.webp",
-      "assets/role-portraits/originals/jazz_zelia-2.webp"
+      "assets/role-portraits/originals/jazz_zelia-2.webp",
+      "assets/role-portraits/originals/jazz_zelia-3.webp"
     ],
     "style": "Original illustrated adult fictional character, locally hosted artwork"
   },
@@ -256,7 +258,8 @@ COLLECTION.push(...[
     "avatar": "assets/role-portraits/originals/city_selene-1.webp",
     "portraitGallery": [
       "assets/role-portraits/originals/city_selene-1.webp",
-      "assets/role-portraits/originals/city_selene-2.webp"
+      "assets/role-portraits/originals/city_selene-2.webp",
+      "assets/role-portraits/originals/city_selene-3.webp"
     ],
     "style": "Original illustrated adult fictional character, locally hosted artwork"
   },
@@ -288,7 +291,8 @@ COLLECTION.push(...[
     "avatar": "assets/role-portraits/originals/stage_rose-1.webp",
     "portraitGallery": [
       "assets/role-portraits/originals/stage_rose-1.webp",
-      "assets/role-portraits/originals/stage_rose-2.webp"
+      "assets/role-portraits/originals/stage_rose-2.webp",
+      "assets/role-portraits/originals/stage_rose-3.webp"
     ],
     "style": "Original illustrated adult fictional character, locally hosted artwork"
   }

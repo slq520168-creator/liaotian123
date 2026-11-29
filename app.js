@@ -139,7 +139,7 @@ function normalizeCustomCharacter(value) {
     greeting: field('greeting', 300), personality: field('personality', CHAT_LIMITS.personality),
     avatar: safeAvatar(value.avatar),
     // Preserve only known same-template local portraits; a replacement avatar starts a new gallery.
-    portraitGallery: (()=>{const template=PRESET_CHARACTERS.find(c=>c.id===value.templateOrigin);const allowed=template?[template.avatar,...(template.portraitGallery||[])]:[];return allowed.includes(value.avatar)?[...new Set([value.avatar,...(Array.isArray(value.portraitGallery)?value.portraitGallery:[]).filter(src=>allowed.includes(src))])].slice(0,12):[];})(),
+    portraitGallery: (()=>{const template=value.templateOrigin&&typeof PRESET_CHARACTERS!=='undefined'&&Array.isArray(PRESET_CHARACTERS)?PRESET_CHARACTERS.find(c=>c.id===value.templateOrigin):null;const allowed=template?[template.avatar,...(template.portraitGallery||[])]:[];return allowed.includes(value.avatar)?[...new Set([value.avatar,...(Array.isArray(value.portraitGallery)?value.portraitGallery:[]).filter(src=>allowed.includes(src))])].slice(0,12):[];})(),
     video: typeof value.video === 'string' && /^https:\/\/[^\s]{1,900}$/i.test(value.video.trim()) ? value.video.trim() : '',
     gender: ['male', 'female', 'unspecified'].includes(value.gender) ? value.gender : 'unspecified',
     age: Number.isFinite(Number(value.age)) && Number(value.age) >= 18 ? Math.min(100, Math.floor(Number(value.age))) : 24,
