@@ -5,7 +5,7 @@ const path=require('node:path');
 const vm=require('node:vm');
 const root=path.join(__dirname,'..');
 const read=name=>fs.readFileSync(path.join(root,name),'utf8');
-function fixture(){
+function fixture(mutateSeeds){
  const data=new Map();
  const store={getItem:key=>data.has(key)?data.get(key):null,setItem:(key,value)=>data.set(key,String(value))};
  const base=Array.from({length:20},(_,i)=>({id:'legacy_'+i,isPreset:true}));
@@ -14,7 +14,9 @@ function fixture(){
  const win={};
  const context={window:win,PRESET_CHARACTERS:base,document:doc,localStorage:store,console,encodeURIComponent,Math,JSON,Date,Event:class{constructor(type){this.type=type;}},activeCharacterId:'jiangwu'};
  vm.createContext(context);
- for(const file of ['role-story-volume-a.js','role-story-volume-b.js','role-photo-collection.js','role-story-cover-catalog.js','role-story-engine.js'])vm.runInContext(read(file),context,{filename:file});
+ for(const file of ['role-story-volume-a.js','role-story-volume-b.js','role-photo-collection.js','role-story-cover-catalog.js'])vm.runInContext(read(file),context,{filename:file});
+ if(mutateSeeds)mutateSeeds(win.LIAOTIAN_STORY_SEEDS);
+ vm.runInContext(read('role-story-engine.js'),context,{filename:'role-story-engine.js'});
  return {context,win,base,nodes,store};
 }
 test('113 original stories enrich 20 existing 2D characters to 133 without duplicate IDs',()=>{
@@ -128,3 +130,9 @@ test('five additional fantasy personas have independent greetings, art reference
 test('four original illustrated personas have two verified local portraits and independent six-chapter stories',()=>{const {base,win}=fixture();const ids=["neon_rina","jazz_zelia","city_selene","stage_rose"];const images=new Set();for(const id of ids){const char=base.find(x=>x.id===id);assert.ok(char);assert.equal(char.category,'动漫');assert.ok(char.age>=25);assert.equal(char.portraitGallery.length,2);assert.equal(char.avatar,char.portraitGallery[0]);assert.equal(win.RoleStory.description(id).chapterCount,6);for(const f of char.portraitGallery){const bytes=fs.readFileSync(path.join(root,f));assert.ok(bytes.length>8000);assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');images.add(f);}}assert.equal(images.size,8);});
 
 test('failed choice does not advance and exact saved choice can complete after retry without skipping chapters',()=>{const {win,nodes,store}=fixture();const input={value:'',dispatchEvent:()=>{send.disabled=false;}};let saved='';const send={disabled:true,click:()=>{saved=input.value;input.value='';send.disabled=true;}};nodes.userInput=input;nodes.sendBtn=send;assert.equal(win.RoleStory.choose('jiangwu',0),true);assert.equal(win.RoleStory.description('jiangwu').chapter,0);assert.equal(win.RoleStory.commitPending('jiangwu',saved,' '),false);assert.equal(win.RoleStory.commitPending('jiangwu',saved,'实际回复'),true);assert.equal(win.RoleStory.description('jiangwu').chapter,1);assert.equal(win.RoleStory.commitPending('jiangwu',saved,'重复'),false);assert.equal(win.RoleStory.recoverUnanswered('jiangwu','无关消息'),false);assert.equal(win.RoleStory.recoverUnanswered('jiangwu',saved),true);assert.equal(win.RoleStory.description('jiangwu').chapter,0);assert.equal(win.RoleStory.recoverUnanswered('jiangwu',saved),false);});
+
+
+test('story portrait gallery retains five distinct images including cover, with no duplicate slots',()=>{
+ const {base}=fixture(seeds=>{const role=seeds.find(s=>s.id==='neon_rina');const primary=role.avatar;role.portraitGallery=[primary,primary,'assets/role-portraits/originals/test-second.webp','assets/role-portraits/originals/test-third.webp','assets/role-portraits/originals/test-fourth.webp','assets/role-portraits/originals/test-fifth.webp','assets/role-portraits/originals/test-sixth.webp'];});
+ const role=base.find(r=>r.id==='neon_rina');assert.equal(role.portraitGallery.length,5);assert.equal(role.portraitGallery[0],role.avatar);assert.equal(new Set(role.portraitGallery).size,5);assert.match(role.portraitGallery[4],/test-fifth/);
+});

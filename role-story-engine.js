@@ -33,11 +33,14 @@ seeds.forEach((seed,index)=>{
  if(listed.has(seed.id))throw new Error('Story ID already in existing roster '+seed.id);
  listed.add(seed.id);byId.set(seed.id,seed);
  const intro=seed.greeting||('【'+seed.title+'】'+seed.opening+'。'+seed.name+'：'+(seed.traits.includes('冷静')?'先别急，我们把眼前的事情弄清楚。':seed.traits.includes('幽默')?'看来今天又有意外了，愿意陪我看看吗？':seed.traits.includes('温柔')?'你愿意留下来听我说说这件事吗？':'这件事关系到我的生活，我想听听你的看法。'));
+ const primary=seed.avatar||coverFor(seed);
+ // Keep the actual cover first and preserve up to five unique same-role images.
+ const gallery=Array.isArray(seed.portraitGallery)?[...new Set([primary,...seed.portraitGallery].filter(src=>typeof src==='string'&&src.trim()))].slice(0,5):[];
  const role={
  id:seed.id,name:seed.name,age:seed.age,gender:seed.gender,isPreset:true,roleKind:'2d',
  category:seed.genre,headline:seed.occupation,tag:seed.genre+' · '+seed.occupation,
  traits:seed.traits,hook:seed.opening,sceneLabel:seed.title,
- avatar:seed.avatar||coverFor(seed),portraitGallery:Array.isArray(seed.portraitGallery)?seed.portraitGallery.slice(0,2):[],avatarIsStoryPoster:false,storybook:true,illustratedFullBody:seed.illustratedFullBody===true,portraitDraft:seed.portraitDraft===true,
+ avatar:primary,portraitGallery:gallery,avatarIsStoryPoster:false,storybook:true,illustratedFullBody:seed.illustratedFullBody===true,portraitDraft:seed.portraitDraft===true,
  photoRealistic:Boolean(seed.photoRealistic),region:seed.region||'',countryLabel:seed.countryLabel||'',
  mark:'✦',greeting:intro,
  personality:seed.age+'岁的'+seed.occupation+'。'+seed.traits.join('、')+'。有独立人格、隐秘的过去与完整动机。故事真相与人物代价必须随章节逐步揭示。',
