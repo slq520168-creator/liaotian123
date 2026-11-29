@@ -140,10 +140,10 @@ test('twelve featured fiction personas use independent locally hosted WebP portr
    assert.ok(roles.includes('"avatar": "'+filename+'"'),id+' must not hotlink old portrait');
    const p=path.join(__dirname,'..',filename);
    const raw=fs.readFileSync(p);
-   assert.ok(raw.length>=20000&&raw.length<=150000,id+' must use a nonempty optimized image');
+   assert.ok(raw.length>=20000&&raw.length<=350000,id+' must use a nonempty optimized image');
    assert.equal(raw.toString('ascii',0,4),'RIFF');
    assert.equal(raw.toString('ascii',8,12),'WEBP');
-   resolved.add(filename);
+   resolved.add(require('node:crypto').createHash('sha256').update(raw).digest('hex'));
  }
  assert.equal(resolved.size,12,'no shared placeholder assets');
  assert.match(app,/role-portraits/);

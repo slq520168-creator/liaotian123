@@ -3,7 +3,7 @@
   "roles": {
     "tangli": [
       {
-        "path": "assets/role-portraits/drive-tangli-1.webp",
+        "path": "assets/role-portraits/tangli.webp",
         "sourceFile": "936D52C1-897C-4C8A-81C2-D044C268077A.png",
         "gitBlob": "8cfb127756ed64247f2f12c6222f648702370c43",
         "width": 1080,
@@ -45,7 +45,7 @@
     ],
     "wuyue": [
       {
-        "path": "assets/role-portraits/drive-wuyue-1.webp",
+        "path": "assets/role-portraits/wuyue.webp",
         "sourceFile": "IMG_2612.PNG",
         "gitBlob": "a9f29f7577509105b1e8800e01acc1687f5ec76a",
         "width": 960,
@@ -67,6 +67,64 @@
         "width": 960,
         "height": 1440,
         "style": "晚宴礼服"
+      }
+    ],
+    "qiaoyu": [
+      {
+        "path": "assets/role-portraits/qiaoyu.webp",
+        "sourceFile": "new-qiaoyu-1.webp",
+        "source": "Original AI editorial portrait; transferred via private Google Drive",
+        "gitBlob": "a31129765b4b498cae2d95c6cda2cee3e25d61a5",
+        "width": 362,
+        "height": 724,
+        "style": "夜间街拍"
+      },
+      {
+        "path": "assets/role-portraits/qiaoyu-style-2.webp",
+        "sourceFile": "new-qiaoyu-2.webp",
+        "source": "Original AI editorial portrait; transferred via private Google Drive",
+        "gitBlob": "77790f05c7695d70f2b17e77077bda36dfcd18e6",
+        "width": 362,
+        "height": 724,
+        "style": "咖啡馆休闲"
+      },
+      {
+        "path": "assets/role-portraits/qiaoyu-style-3.webp",
+        "sourceFile": "new-qiaoyu-3.webp",
+        "source": "Original AI editorial portrait; transferred via private Google Drive",
+        "gitBlob": "0872ac4e760dd339f2aa7a80b5f8170dfadce65c",
+        "width": 362,
+        "height": 724,
+        "style": "夕阳屋顶"
+      }
+    ],
+    "luoyan": [
+      {
+        "path": "assets/role-portraits/luoyan.webp",
+        "sourceFile": "new-luoyan-1.webp",
+        "source": "Original AI editorial portrait; transferred via private Google Drive",
+        "gitBlob": "817ef14d85d9c20a3c0685e8192cdedab6cdbb1c",
+        "width": 362,
+        "height": 724,
+        "style": "舞台红裙"
+      },
+      {
+        "path": "assets/role-portraits/luoyan-style-2.webp",
+        "sourceFile": "new-luoyan-2.webp",
+        "source": "Original AI editorial portrait; transferred via private Google Drive",
+        "gitBlob": "d4fdec95af7e0f4303a110c3efe53600678dade9",
+        "width": 362,
+        "height": 724,
+        "style": "唱片店休闲"
+      },
+      {
+        "path": "assets/role-portraits/luoyan-style-3.webp",
+        "sourceFile": "new-luoyan-3.webp",
+        "source": "Original AI editorial portrait; transferred via private Google Drive",
+        "gitBlob": "2e6f904ea9f6d983a3724bf83b3ff414ce79d314",
+        "width": 362,
+        "height": 724,
+        "style": "都市晚宴"
       }
     ]
   }
