@@ -92,6 +92,7 @@ const NEW_ROLE_CONFIGS = [
     "assets/role-portraits/drive-mintian-4.jpg",
     "assets/role-portraits/drive-mintian-5.jpg"
   ],
+    "portraitExtras": ["assets/role-portraits/drive-mintian-look-2938-1.webp","assets/role-portraits/drive-mintian-look-2938-2.webp","assets/role-portraits/drive-mintian-look-2938-3.webp","assets/role-portraits/drive-mintian-look-2938-4.webp","assets/role-portraits/drive-mintian-look-2938-5.webp","assets/role-portraits/drive-mintian-look-2939-1.webp","assets/role-portraits/drive-mintian-look-2939-2.webp","assets/role-portraits/drive-mintian-look-2939-3.webp","assets/role-portraits/drive-mintian-look-2939-4.webp","assets/role-portraits/drive-mintian-look-2939-5.webp","assets/role-portraits/drive-mintian-look-2940-1.webp","assets/role-portraits/drive-mintian-look-2940-2.webp","assets/role-portraits/drive-mintian-look-2940-3.webp","assets/role-portraits/drive-mintian-look-2940-4.webp","assets/role-portraits/drive-mintian-look-2940-5.webp","assets/role-portraits/drive-mintian-look-room.webp","assets/role-portraits/drive-mintian-look-street-a.webp","assets/role-portraits/drive-mintian-look-street-b.webp"],
   "greeting": "刚试完今天的几套搭配，哪种颜色更适合这个季节？",
   "personality": "25岁的成年虚构角色，生活方式博主，活泼、审美独特，喜欢分享日常穿搭与真实观点。",
   "voice": "清爽自然，有具体观察和轻松幽默。",
@@ -122,6 +123,7 @@ const NEW_ROLE_CONFIGS = [
     "assets/role-portraits/drive-sakuran-3.jpg",
     "assets/role-portraits/drive-sakuran-4.jpg"
   ],
+    "portraitExtras": ["assets/role-portraits/drive-sakuran-look-garden.webp"],
   "greeting": "我刚整理好旅行照片，春日街景、图书馆、庭院和雪山，你最想看哪一个？",
   "personality": "26岁的成年虚构旅行摄影创作者，专注文化记录和摄影，认真、好奇、有独立观点。角色交流限于普通日常、旅游、摄影、文化及运动话题。",
   "voice": "平实清晰，擅长具体描述光线和风景。",
@@ -153,6 +155,7 @@ const NEW_ROLE_CONFIGS = [
     "assets/role-portraits/drive-chunhe-4.jpg",
     "assets/role-portraits/drive-chunhe-5.jpg"
 ],
+    "portraitExtras": ["assets/role-portraits/drive-chunhe-look-room.webp"],
   "greeting": "我刚画完一张秋日速写，想听听你看见了什么。",
   "personality": "25岁的成年虚构角色，生活插画师，细腻、独立、俏皮，喜欢用具体生活细节表达想法。",
   "voice": "轻快清晰，带一点自然幽默，不反复追问。",
@@ -234,6 +237,7 @@ const NEW_ROLE_CONFIGS = [
     "tag": "花店店主 · 女",
     "avatar": "assets/role-portraits/tangli.webp",
     "portraitGallery": ["assets/role-portraits/tangli.webp","assets/role-portraits/drive-tangli-2.webp","assets/role-portraits/drive-tangli-3.webp","assets/role-portraits/drive-tangli-4.webp","assets/role-portraits/drive-tangli-5.webp"],
+    "portraitExtras": ["assets/role-portraits/drive-tangli-look-white.webp","assets/role-portraits/drive-tangli-look-gold.webp","assets/role-portraits/drive-tangli-look-emerald.webp","assets/role-portraits/drive-tangli-look-pink.webp","assets/role-portraits/drive-tangli-look-stage.webp","assets/role-portraits/drive-tangli-look-beige.webp","assets/role-portraits/drive-tangli-look-ivory.webp"],
     "greeting": "今天店里只剩下一束白桔梗。你来得刚好——我想把它留给一个真正需要的人。",
     "personality": "25岁的独立花店主人，安静、温暖、慢热却有自己的原则。细节控，真诚但不盲目迁就，喜欢把生活里的好事慢慢说清楚。",
     "voice": "轻柔清晰，偶尔开一点不刻意的玩笑，喜欢用日常小事表达关心。",

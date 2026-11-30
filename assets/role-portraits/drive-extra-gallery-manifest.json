@@ -1,0 +1,175 @@
+{
+  "source": "Google Drive user-supplied fictional character visuals; original source files retained. Collages cropped at existing panel boundaries, no invented image.",
+  "roles": {
+    "mintian": [
+      {
+        "path": "assets/role-portraits/drive-mintian-look-2938-1.webp",
+        "gitBlob": "c8ae57478de2f6326b5847d498548904248ab8fb",
+        "sourceFile": "IMG_2938.JPG",
+        "style": "薄荷针织粉裙"
+      },
+      {
+        "path": "assets/role-portraits/drive-mintian-look-2938-2.webp",
+        "gitBlob": "dc8b9b86bf10bd47a40f154a16128c2545b62b72",
+        "sourceFile": "IMG_2938.JPG",
+        "style": "米色外套牛仔裤"
+      },
+      {
+        "path": "assets/role-portraits/drive-mintian-look-2938-3.webp",
+        "gitBlob": "a815a4c6b7a00af15215522380e04a6dd4864ba1",
+        "sourceFile": "IMG_2938.JPG",
+        "style": "蓝衬衫白裙"
+      },
+      {
+        "path": "assets/role-portraits/drive-mintian-look-2938-4.webp",
+        "gitBlob": "debbab8d4f908b5f6c7d8c2239ab129011859c72",
+        "sourceFile": "IMG_2938.JPG",
+        "style": "紫色针织裙"
+      },
+      {
+        "path": "assets/role-portraits/drive-mintian-look-2938-5.webp",
+        "gitBlob": "8e96d50448ed751efb912351e4c4cda2df74bbca",
+        "sourceFile": "IMG_2938.JPG",
+        "style": "白色套装"
+      },
+      {
+        "path": "assets/role-portraits/drive-mintian-look-2939-1.webp",
+        "gitBlob": "59a6b2229a1c7d6024c6e0abbdeeb99e421338e9",
+        "sourceFile": "IMG_2939.JPG",
+        "style": "黄色针织"
+      },
+      {
+        "path": "assets/role-portraits/drive-mintian-look-2939-2.webp",
+        "gitBlob": "f872742345c9394b3441f3f7b809dbcd2264399b",
+        "sourceFile": "IMG_2939.JPG",
+        "style": "深色西装"
+      },
+      {
+        "path": "assets/role-portraits/drive-mintian-look-2939-3.webp",
+        "gitBlob": "1316a5b3ee3cd30257e036e6b11b9988308c8d35",
+        "sourceFile": "IMG_2939.JPG",
+        "style": "珊瑚色上衣"
+      },
+      {
+        "path": "assets/role-portraits/drive-mintian-look-2939-4.webp",
+        "gitBlob": "15e6b6030fd59b95db8dcad30afc0a27cf15a9d7",
+        "sourceFile": "IMG_2939.JPG",
+        "style": "浅绿西装"
+      },
+      {
+        "path": "assets/role-portraits/drive-mintian-look-2939-5.webp",
+        "gitBlob": "ae075fa28a1a68c179f1712a2cafe4daf7d120eb",
+        "sourceFile": "IMG_2939.JPG",
+        "style": "蓝色衬衫长裙"
+      },
+      {
+        "path": "assets/role-portraits/drive-mintian-look-2940-1.webp",
+        "gitBlob": "0c9f823e12629d7dfb32fe5aacd9ae32ba14f020",
+        "sourceFile": "IMG_2940.JPG",
+        "style": "米色针织深裤"
+      },
+      {
+        "path": "assets/role-portraits/drive-mintian-look-2940-2.webp",
+        "gitBlob": "7032351048ebbc7e00277b841593194bdb36ce91",
+        "sourceFile": "IMG_2940.JPG",
+        "style": "绿外套米色裤"
+      },
+      {
+        "path": "assets/role-portraits/drive-mintian-look-2940-3.webp",
+        "gitBlob": "6e9b3bd978056bbd2167385ed9e9c70d397697c7",
+        "sourceFile": "IMG_2940.JPG",
+        "style": "紫色上衣白裙"
+      },
+      {
+        "path": "assets/role-portraits/drive-mintian-look-2940-4.webp",
+        "gitBlob": "6e28cd8ec296a95c3eccd90bf3e8c5832fea8ff0",
+        "sourceFile": "IMG_2940.JPG",
+        "style": "蓝色上衣白裤"
+      },
+      {
+        "path": "assets/role-portraits/drive-mintian-look-2940-5.webp",
+        "gitBlob": "25a00b829712e16a5b090a901989afda23cfee78",
+        "sourceFile": "IMG_2940.JPG",
+        "style": "粉色衬衫牛仔裤"
+      },
+      {
+        "path": "assets/role-portraits/drive-mintian-look-room.webp",
+        "gitBlob": "04d996c265c4f6d30d38c665728fd7bff96c3865",
+        "sourceFile": "IMG_2932.JPG",
+        "style": "室内粉裙"
+      },
+      {
+        "path": "assets/role-portraits/drive-mintian-look-street-a.webp",
+        "gitBlob": "c9512c7f96c000ebce977964dfbfaaaefc717f6a",
+        "sourceFile": "IMG_2921.PNG",
+        "style": "街头全身站姿"
+      },
+      {
+        "path": "assets/role-portraits/drive-mintian-look-street-b.webp",
+        "gitBlob": "4b2ec7e396c33091f43bbdad1fbd7fe2573fe1b9",
+        "sourceFile": "IMG_2922.PNG",
+        "style": "街头行走"
+      }
+    ],
+    "tangli": [
+      {
+        "path": "assets/role-portraits/drive-tangli-look-white.webp",
+        "gitBlob": "687a46ae05ad4c6158c133337296080b39604cdc",
+        "sourceFile": "5470BC05-1F36-4565-9700-74CD5ABA11FA.png",
+        "style": "白色礼服"
+      },
+      {
+        "path": "assets/role-portraits/drive-tangli-look-gold.webp",
+        "gitBlob": "68616bf180225ad90f4bc1ba34998a523e83336c",
+        "sourceFile": "5C68BC46-9C5E-47A0-AE03-12D52809C752.png",
+        "style": "金色礼服"
+      },
+      {
+        "path": "assets/role-portraits/drive-tangli-look-emerald.webp",
+        "gitBlob": "48153019e55882935fae2bc01eb4482915dc4503",
+        "sourceFile": "6353CB51-6AFE-4C8B-9447-210203F5992D.png",
+        "style": "墨绿色礼服"
+      },
+      {
+        "path": "assets/role-portraits/drive-tangli-look-pink.webp",
+        "gitBlob": "9f0614198f12e2b091dc0021e6d7bbb3e18e5ca7",
+        "sourceFile": "C0FE5B3F-E846-4F7C-BA16-9CA1EEE8547B.png",
+        "style": "粉色造型"
+      },
+      {
+        "path": "assets/role-portraits/drive-tangli-look-stage.webp",
+        "gitBlob": "7bbdd9056662bd5c98d0ffd28ba1907e87dc8f18",
+        "sourceFile": "F9E5A526-DB19-4D1D-AD35-B08F1AB3B2AD.png",
+        "style": "红黑舞台礼服"
+      },
+      {
+        "path": "assets/role-portraits/drive-tangli-look-beige.webp",
+        "gitBlob": "53d754814896feb51e629944a11f70d980bbc3ab",
+        "sourceFile": "IMG_2841.JPG",
+        "style": "米色日常"
+      },
+      {
+        "path": "assets/role-portraits/drive-tangli-look-ivory.webp",
+        "gitBlob": "739e8f3b8fadbeada200514556bfd351d31d7dc9",
+        "sourceFile": "IMG_2844.PNG",
+        "style": "白色时装"
+      }
+    ],
+    "chunhe": [
+      {
+        "path": "assets/role-portraits/drive-chunhe-look-room.webp",
+        "gitBlob": "67dd5f1c3669cdef06fac9d3e183c86453e60d05",
+        "sourceFile": "IMG_2899.JPG",
+        "style": "白色居家"
+      }
+    ],
+    "sakuran": [
+      {
+        "path": "assets/role-portraits/drive-sakuran-look-garden.webp",
+        "gitBlob": "5b7d6cc665a8b4f851d6303fee04f23cd07239b7",
+        "sourceFile": "IMG_2373.JPG",
+        "style": "庭院和服"
+      }
+    ]
+  }
+}
