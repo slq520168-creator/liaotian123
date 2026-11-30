@@ -279,8 +279,8 @@ body.role-discovery-open .app-container{visibility:hidden;pointer-events:none}
 .rd-photo-dialog{box-sizing:border-box;position:fixed;inset:0;width:min(100%,760px);height:100%;height:100dvh;max-width:100%;max-height:100%;margin:auto;border:0;padding:0;background:#0b0910;color:#fff;overflow:hidden}
 .rd-photo-dialog:not([open]){display:none}.rd-photo-dialog[open]{display:flex;flex-direction:column}.rd-photo-dialog::backdrop{background:#08060dee}
 .rd-photo-dialog header,.rd-photo-dialog footer{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#171321}
-.rd-photo-dialog header{padding-top:max(12px,env(safe-area-inset-top))}.rd-photo-dialog footer{justify-content:center;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.rd-photo-dialog header{padding-top:max(12px,env(safe-area-inset-top))}.rd-photo-dialog footer{justify-content:center;flex-wrap:wrap;gap:8px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
 .rd-photo-dialog button{min-height:44px;border:1px solid #a88bc45e;border-radius:12px;padding:8px 18px;background:#30243e;color:white;font:600 14px system-ui;cursor:pointer}.rd-photo-dialog button[hidden]{display:none}.rd-photo-dialog #rdPhotoClose{font-size:24px;padding:0 14px}
 .rd-photo-media{flex:1;min-height:0;display:grid;place-items:center;overflow:auto;touch-action:pan-x pan-y pinch-zoom}.rd-photo-media img,.rd-photo-media video{width:100%;height:100%;min-height:0;object-fit:contain}.rd-photo-media [hidden]{display:none}
 
-.rd-grid-more{display:block;margin:16px auto;min-height:42px}.rd-grid-more[hidden]{display:none!important}
+.rd-chat-album{min-width:44px;min-height:40px;font-size:13px;white-space:nowrap}.rd-photo-dialog #rdPhotoCount{min-width:46px;text-align:center;font-variant-numeric:tabular-nums}.rd-photo-dialog footer button{padding:8px 12px}.rd-mini-card{content-visibility:auto;contain-intrinsic-size:auto 320px}

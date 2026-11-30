@@ -413,13 +413,14 @@
   }
   function storyFor(char){return window.RoleStory?.has?.(char.id)?window.RoleStory.description(char.id):null;}
   function storyProgress(story){return story.finished?'已完结':story.chapter?'继续 · 第'+(story.chapter+1)+'章':'六章互动故事';}
-  const GRID_BATCH=24;
-  let gridList=[],gridRendered=0,gridKey='',gridObserver=null;
-  function appendGridBatch(){
-    const container=$('rdCharacterGrid'),fragment=document.createDocumentFragment(),currentId=current()?.id;
-    if(!container||gridRendered>=gridList.length)return;
-    let renderOrder=gridRendered;
-    for(const char of gridList.slice(gridRendered,gridRendered+GRID_BATCH)){
+  let gridKey='';
+  function renderGrid() {
+    const container=$('rdCharacterGrid'),list=available(),currentId=current()?.id;
+    if(!container)return;
+    const key=JSON.stringify([state.filter,state.query,list.map(char=>{const story=storyFor(char);return [char.id,char.name,char.avatar,char.tag,char.headline,char.hook,char.greeting,char.category,char.age,state.favorites.has(char.id),story?.chapter,story?.finished];})]);
+    if(key===gridKey){container.querySelectorAll('[data-character-id]').forEach(card=>card.classList.toggle('is-current',card.dataset.characterId===currentId));return;}
+    gridKey=key;closeCardPreview();const fragment=document.createDocumentFragment();let renderOrder=0;
+    for(const char of list){
       const story=storyFor(char);
       const card=document.createElement('article');
       card.className='rd-mini-card'+(char.id===currentId?' is-current':'');
@@ -469,18 +470,9 @@
       }
       fragment.append(card);
     }
-    container.append(fragment);
-    gridRendered=renderOrder;
-    const more=$('rdGridMore');if(more){more.hidden=gridRendered>=gridList.length;more.textContent='加载更多 · '+gridRendered+'/'+gridList.length;if(!more.hidden&&gridObserver){gridObserver.unobserve(more);gridObserver.observe(more);}}
-  }
-  function renderGrid() {
-    const container=$('rdCharacterGrid'),list=available();if(!container)return;
-    const key=JSON.stringify([state.filter,state.query,list.map(char=>[char.id,char.name,char.avatar,char.tag,state.favorites.has(char.id),storyFor(char)?.chapter,storyFor(char)?.finished])]);
-    if(key!==gridKey){closeCardPreview();gridKey=key;gridList=list;gridRendered=0;container.replaceChildren();appendGridBatch();}
-    else{const id=current()?.id;container.querySelectorAll('[data-character-id]').forEach(card=>card.classList.toggle('is-current',card.dataset.characterId===id));}
+    container.replaceChildren(fragment);
     if($('rdGridCount'))$('rdGridCount').textContent=list.length+(state.filter==='stories'?' 部故事':' 位角色');
     if($('rdGridEmpty'))$('rdGridEmpty').hidden=list.length>0;
-    const more=$('rdGridMore');if(more)more.hidden=gridRendered>=gridList.length;
   }
   function render() { renderGrid(); renderHero(); }
   function attachGestures() {
@@ -522,53 +514,41 @@
       if (event.key === 'Enter') { event.preventDefault(); startChat(current()); }
     });
   }
-  let photoRole=null,photoResume=null,photoIndex=0,photoExtraMode=false;
-  const photoSources=char=>[...new Set([char?.avatar,...(Array.isArray(char?.portraitGallery)?char.portraitGallery:[])].filter(src=>typeof src==='string'&&src))];
-  const extraPhotoSources=char=>[...new Set((Array.isArray(char?.portraitExtras)?char.portraitExtras:[]).filter(src=>typeof src==='string'&&src&&!photoSources(char).includes(src)))];
-  const activePhotoSources=char=>photoExtraMode?extraPhotoSources(char):photoSources(char);
-  function syncPhotoControls(char){const gallery=activePhotoSources(char),more=$('rdPhotoExtras');if(more){more.hidden=!extraPhotoSources(char).length;more.textContent=photoExtraMode?'主相册':'更多造型 · '+extraPhotoSources(char).length;more.setAttribute('aria-pressed',String(photoExtraMode));}const mode=$('rdPhotoMode');mode.hidden=gallery.length<=1&&(photoExtraMode||!roleVideo(char));mode.textContent=gallery.length>1?'下一张 · '+(photoIndex+1)+'/'+gallery.length:'播放视频';}
-  function togglePhotoExtras(){if(!photoRole||!extraPhotoSources(photoRole).length)return;photoExtraMode=!photoExtraMode;photoIndex=0;const img=$('rdFullPhoto'),v=$('rdFullVideo');v.pause();v.hidden=true;v.removeAttribute('src');v.load();img.hidden=false;$('rdPhotoError').hidden=true;img.src=activePhotoSources(photoRole)[0];mediaArrival(img);syncPhotoControls(photoRole);}
+  let photoRole=null,photoResume=null,photoIndex=0,photoSwipe=null;
+  const photoSources=char=>rolePortraitCatalog(char);
+  function syncPhotoControls(){
+    const gallery=photoSources(photoRole),inChat=root.hidden&&typeof activeCharacterId!=='undefined'&&activeCharacterId===photoRole?.id;
+    $('rdPhotoCount').textContent=gallery.length?String(photoIndex+1)+' / '+gallery.length:'0 / 0';
+    $('rdPhotoPrevious').hidden=gallery.length<=1;$('rdPhotoMode').hidden=gallery.length<=1;
+    $('rdPhotoMode').textContent='下一张';
+    $('rdPhotoVideoToggle').hidden=!roleVideo(photoRole);
+    $('rdPhotoChat').hidden=inChat;
+    $('rdPhotoSend').hidden=!inChat||typeof portraitSources!=='function'||!portraitSources(photoRole).includes(gallery[photoIndex]);
+  }
+  function stopPhotoVideo(){const v=$('rdFullVideo');v.onerror=null;v.pause();v.hidden=true;if(v.hasAttribute('src')){v.removeAttribute('src');v.load();}$('rdPhotoVideoToggle').textContent='播放视频';}
+  function showPhoto(index){
+    if(!photoRole)return;const gallery=photoSources(photoRole),img=$('rdFullPhoto');stopPhotoVideo();
+    photoIndex=gallery.length?(index%gallery.length+gallery.length)%gallery.length:0;
+    const src=gallery[photoIndex];img.hidden=!src;$('rdPhotoError').hidden=Boolean(src);
+    if(src){img.onerror=()=>{img.hidden=true;$('rdPhotoError').hidden=false;};if(img.getAttribute('src')!==src)img.src=src;mediaArrival(img);}else img.removeAttribute('src');
+    syncPhotoControls();
+  }
   function openPhoto(char,selectedPath=null){
-    if(!char)return;
-    const dialog=$('rdPhotoDialog'),img=$('rdFullPhoto'),video=$('rdFullVideo');
-    if(!dialog||!img||!video||typeof dialog.showModal!=='function')return;
-    photoRole=char;photoExtraMode=extraPhotoSources(char).includes(selectedPath);photoIndex=photoExtraMode?Math.max(0,extraPhotoSources(char).indexOf(selectedPath)):Math.max(0,photoSources(char).indexOf(selectedPath));photoResume=root.hidden?'rdChatVideo':'rdHeroVideo';$(photoResume)?.pause();
-    $('rdPhotoName').textContent=char.name;
-    $('rdPhotoError').hidden=Boolean(char.avatar);
-    img.hidden=!char.avatar;img.alt=char.name+'完整人物图片';
-    img.onerror=()=>{img.hidden=true;$('rdPhotoError').hidden=false;};
-    if(activePhotoSources(char).length)img.src=activePhotoSources(char)[photoIndex];else img.removeAttribute('src');
-    video.hidden=true;syncPhotoControls(char);
-    $('rdPhotoChat').hidden=root.hidden&&typeof activeCharacterId!=='undefined'&&activeCharacterId===char.id;
-    dialog.showModal();
+    if(!char)return;const dialog=$('rdPhotoDialog'),img=$('rdFullPhoto');if(!dialog||!img||typeof dialog.showModal!=='function')return;
+    photoRole=char;photoResume=root.hidden?'rdChatVideo':'rdHeroVideo';$(photoResume)?.pause();
+    $('rdPhotoName').textContent=char.name+' · 角色相册';img.alt=char.name+'完整人物图片';
+    showPhoto(Math.max(0,photoSources(char).indexOf(selectedPath)));if(!dialog.open)dialog.showModal();
   }
   function togglePhotoVideo(){
-    if(activePhotoSources(photoRole).length>1){
-      const gallery=activePhotoSources(photoRole),img=$('rdFullPhoto');
-      photoIndex=(photoIndex+1)%gallery.length;
-      img.hidden=false;$('rdPhotoError').hidden=true;
-      img.src=gallery[photoIndex];mediaArrival(img);
-      $('rdPhotoMode').textContent='下一张 · '+(photoIndex+1)+'/'+gallery.length;
-      return;
-    }
-    if(photoExtraMode)return;
-    const v=$('rdFullVideo'),img=$('rdFullPhoto'),btn=$('rdPhotoMode'),url=roleVideo(photoRole);
-    if(!url)return;
-    if(!v.hidden){v.onerror=null;v.pause();v.hidden=true;v.removeAttribute('src');v.load();img.hidden=!img.naturalWidth;$('rdPhotoError').hidden=!img.hidden;btn.textContent='播放视频';return;}
-    v.src=url;v.hidden=false;img.hidden=true;$('rdPhotoError').hidden=true;btn.textContent='查看图片';
-    v.onerror=()=>{if(!v.hidden)togglePhotoVideo();};
-    v.play().catch(()=>{/* native video controls remain available */});
+    if(!photoRole)return;const v=$('rdFullVideo'),img=$('rdFullPhoto'),url=roleVideo(photoRole);if(!url)return;
+    if(!v.hidden){showPhoto(photoIndex);return;}v.src=url;v.hidden=false;img.hidden=true;$('rdPhotoError').hidden=true;$('rdPhotoVideoToggle').textContent='查看图片';v.onerror=()=>showPhoto(photoIndex);v.play().catch(()=>{});
   }
   function closePhoto(){
-    const v=$('rdFullVideo'),img=$('rdFullPhoto');v.onerror=null;v.pause();v.hidden=true;v.removeAttribute('src');v.load();img.onerror=null;img.removeAttribute('src');photoRole=null;photoExtraMode=false;
-    if(photoResume==='rdHeroVideo'&&!root.hidden)renderHero();
-    if(photoResume==='rdChatVideo'&&root.hidden)syncBackdrop();
-    photoResume=null;
+    stopPhotoVideo();const img=$('rdFullPhoto');img.onerror=null;img.removeAttribute('src');photoRole=null;photoSwipe=null;
+    if(photoResume==='rdHeroVideo'&&!root.hidden)renderHero();if(photoResume==='rdChatVideo'&&root.hidden)syncBackdrop();photoResume=null;
   }
   function boot() {
     // Render the existing catalog before optional media controls can affect startup.
-    const more=$('rdGridMore');
-    if(more){more.addEventListener('click',appendGridBatch);if(typeof IntersectionObserver==='function'){gridObserver=new IntersectionObserver(entries=>{if(!root.hidden&&entries.some(entry=>entry.isIntersecting))appendGridBatch();},{root,rootMargin:'240px 0px'});gridObserver.observe(more);}}
     renderGrid();
     for(const key of ['rdHeroVideo','rdChatVideo']){
       const video=$(key);
@@ -594,8 +574,13 @@
     $('rdPhotoClose')?.addEventListener('click',()=>$('rdPhotoDialog').close());
     $('rdPhotoDialog')?.addEventListener('close',closePhoto);
     $('rdPhotoChat')?.addEventListener('click',()=>{const char=photoRole;$('rdPhotoDialog').close();if(char)startChat(char);});
-    $('rdPhotoMode')?.addEventListener('click',togglePhotoVideo);
-    $('rdPhotoExtras')?.addEventListener('click',togglePhotoExtras);
+    $('rdPhotoMode')?.addEventListener('click',()=>showPhoto(photoIndex+1));
+    $('rdPhotoPrevious')?.addEventListener('click',()=>showPhoto(photoIndex-1));
+    $('rdPhotoVideoToggle')?.addEventListener('click',togglePhotoVideo);
+    $('rdPhotoSend')?.addEventListener('click',()=>{const src=photoSources(photoRole)[photoIndex];if(typeof sendPortraitMessage==='function'&&sendPortraitMessage(src))$('rdPhotoDialog').close();});
+    $('rdPhotoDialog')?.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showPhoto(photoIndex+(e.key==='ArrowLeft'?-1:1));}});
+    $('rdFullPhoto')?.addEventListener('touchstart',e=>{photoSwipe=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;},{passive:true});
+    $('rdFullPhoto')?.addEventListener('touchend',e=>{const p=photoSwipe;photoSwipe=null;const t=e.changedTouches[0];if(p&&t&&Math.abs(t.clientX-p.x)>55&&Math.abs(t.clientY-p.y)<45)showPhoto(photoIndex+(t.clientX<p.x?1:-1));},{passive:true});
     $('rdPrevious').addEventListener('click', () => selectIndex(state.index - 1));
     $('rdNext').addEventListener('click', () => selectIndex(state.index + 1));
     $('rdFavorite').addEventListener('click', toggleFavorite);
@@ -696,7 +681,7 @@
     if (location.hash !== '#discover') history.replaceState({siroleView: 'discover'}, '', location.pathname + location.search + '#discover');
     queueReplySync();
   }
-  window.RoleDiscovery=Object.freeze({refreshScene:syncBackdrop,showLobby:()=>switchView(true),openChat:id=>{const char=allCharacters().find(item=>item.id===id);if(char)startChat(char);},openPortrait:(id,src)=>{const char=allCharacters().find(item=>item.id===id);if(char&&(char.avatar===src||char.portraitGallery?.includes(src)||extraPhotoSources(char).includes(src)))openPhoto(char,src);},refresh:render});
+  window.RoleDiscovery=Object.freeze({refreshScene:syncBackdrop,showLobby:()=>switchView(true),openChat:id=>{const char=allCharacters().find(item=>item.id===id);if(char)startChat(char);},openPortrait:(id,src)=>{const char=allCharacters().find(item=>item.id===id);if(char&&(!src||photoSources(char).includes(src)))openPhoto(char,src);},refresh:render});
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, {once: true});
   else boot();
 })();

@@ -65,9 +65,9 @@
             <span class="char-tag" id="headerTag">温柔亲密 · 女</span>
           </div>
         </div>
-        <div class="header-actions"><details id="rdChatMenu" class="rd-chat-menu"><summary aria-label="聊天设置与更多操作">⋯</summary><div class="rd-menu-panel">
+        <div class="header-actions"><button class="icon-btn rd-chat-album" id="rdChatPhoto" type="button" aria-label="查看角色全部图片" title="角色相册">相册</button><details id="rdChatMenu" class="rd-chat-menu"><summary aria-label="聊天设置与更多操作">⋯</summary><div class="rd-menu-panel">
           <button class="icon-btn rd-history-toggle" type="button" id="rdHistoryToggle" title="切换沉浸模式" aria-label="切换沉浸模式" aria-pressed="false">沉浸模式</button>
-          <button class="icon-btn rd-photo-button" id="rdChatPhoto" type="button" aria-label="查看人物图片" title="查看人物图片">人物图片</button><button class="btn btn-outline btn-sm" id="switchCharBtn">切换/创建角色</button>
+          <button class="btn btn-outline btn-sm" id="switchCharBtn">切换/创建角色</button>
           <button class="icon-btn" id="clearChatBtn" title="清空对话" aria-label="清空当前角色对话">清空对话</button>
       <nav class="rd-chat-actions" aria-label="聊天操作"><select id="rdScene" aria-label="切换场景"><option value="default">当前剧情</option><option value="cafe">咖啡馆</option><option value="night">城市夜晚</option><option value="seaside">海边日落</option><option value="home">温馨客厅</option><option value="fantasy">奇幻旅途</option></select><button type="button" class="rd-action-icon" id="rdRegenerate" title="重新生成" aria-label="重新生成回复">重新生成</button><button type="button" class="rd-action-icon" id="rdShare" title="分享" aria-label="分享聊天">分享</button><button type="button" class="rd-action-icon" id="rdSave" title="保存" aria-label="保存聊天">保存</button></nav>
         <div class="chat-tools">
@@ -181,7 +181,7 @@
           <button type="button" class="rd-filter" data-role-filter="mine" aria-pressed="false">我的角色</button>
         </div>
         <div class="rd-character-grid" id="rdCharacterGrid"></div>
-        <button type="button" class="rd-header-button rd-grid-more" id="rdGridMore" hidden>加载更多</button>
+        
         
         <p class="rd-photo-disclaimer">角色均为虚构 AI 人物；真人照片仅为视觉素材，不代表照片中的人物本人参与聊天或认可本网站。</p>
         <div class="rd-grid-empty" id="rdGridEmpty" hidden><p>这里还没有角色。</p><button type="button" class="rd-header-button" id="rdCreateEmpty">创建我的角色</button></div>
@@ -189,7 +189,7 @@
     </div>
   </section>
 
-  <dialog id="rdPhotoDialog" class="rd-photo-dialog" aria-labelledby="rdPhotoName"><header><strong id="rdPhotoName"></strong><button type="button" id="rdPhotoClose" aria-label="关闭图片">×</button></header><div class="rd-photo-media"><img id="rdFullPhoto" alt=""><video id="rdFullVideo" controls playsinline preload="none" hidden></video><p id="rdPhotoError" hidden>人物图片暂不可用</p></div><footer><button type="button" id="rdPhotoMode" hidden>播放视频</button><button type="button" id="rdPhotoExtras" hidden aria-pressed="false">更多造型</button><button type="button" id="rdPhotoChat">开始聊天</button></footer></dialog>
+  <dialog id="rdPhotoDialog" class="rd-photo-dialog" aria-labelledby="rdPhotoName"><header><strong id="rdPhotoName"></strong><button type="button" id="rdPhotoClose" aria-label="关闭图片">×</button></header><div class="rd-photo-media"><img id="rdFullPhoto" alt=""><video id="rdFullVideo" controls playsinline preload="none" hidden></video><p id="rdPhotoError" hidden>人物图片暂不可用</p></div><footer><button type="button" id="rdPhotoPrevious" hidden>上一张</button><span id="rdPhotoCount" aria-live="polite"></span><button type="button" id="rdPhotoMode" hidden>下一张</button><button type="button" id="rdPhotoVideoToggle" hidden>播放视频</button><button type="button" id="rdPhotoSend" hidden>发送到聊天</button><button type="button" id="rdPhotoChat">开始聊天</button></footer></dialog>
   <div class="modal-overlay" id="roleCodeModalOverlay" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="roleCodeTitle">
       <div class="modal-header"><h2 id="roleCodeTitle">上传角色卡 / 代码</h2><button class="icon-btn" id="closeRoleCodeBtn" type="button" aria-label="关闭角色代码">&times;</button></div>

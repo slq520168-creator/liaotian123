@@ -1960,3 +1960,9 @@ ORIGINAL_ANIME_ROLES.unshift(...[
   }
 ]);
 PRESET_CHARACTERS.push(...ORIGINAL_ANIME_ROLES);
+
+// Single gallery resolver shared by discovery, chat, templates and persisted portrait messages.
+function rolePortraitCatalog(char,{localOnly=false}={}){
+  const list=[...new Set([char?.avatar,...(Array.isArray(char?.portraitGallery)?char.portraitGallery:[]),...(Array.isArray(char?.portraitExtras)?char.portraitExtras:[])].filter(src=>typeof src==='string'&&src.trim()))];
+  return localOnly?list.filter(src=>/^assets\/(?:avatars\/[a-z0-9_-]+\.(?:jpg|jpeg|png|webp)|role-portraits\/(?:(?:stories|originals)\/)?[a-z0-9_-]+\.(?:jpg|jpeg|png|webp))$/i.test(src)):list;
+}
