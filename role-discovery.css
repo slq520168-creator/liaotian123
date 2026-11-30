@@ -282,3 +282,5 @@ body.role-discovery-open .app-container{visibility:hidden;pointer-events:none}
 .rd-photo-dialog header{padding-top:max(12px,env(safe-area-inset-top))}.rd-photo-dialog footer{justify-content:center;padding-bottom:max(12px,env(safe-area-inset-bottom))}
 .rd-photo-dialog button{min-height:44px;border:1px solid #a88bc45e;border-radius:12px;padding:8px 18px;background:#30243e;color:white;font:600 14px system-ui;cursor:pointer}.rd-photo-dialog button[hidden]{display:none}.rd-photo-dialog #rdPhotoClose{font-size:24px;padding:0 14px}
 .rd-photo-media{flex:1;min-height:0;display:grid;place-items:center;overflow:auto;touch-action:pan-x pan-y pinch-zoom}.rd-photo-media img,.rd-photo-media video{width:100%;height:100%;min-height:0;object-fit:contain}.rd-photo-media [hidden]{display:none}
+
+.rd-grid-more{display:block;margin:16px auto;min-height:42px}.rd-grid-more[hidden]{display:none!important}

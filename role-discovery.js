@@ -413,12 +413,13 @@
   }
   function storyFor(char){return window.RoleStory?.has?.(char.id)?window.RoleStory.description(char.id):null;}
   function storyProgress(story){return story.finished?'已完结':story.chapter?'继续 · 第'+(story.chapter+1)+'章':'六章互动故事';}
-  function renderGrid() {
-    const container=$('rdCharacterGrid'),list=available(),currentId=current()?.id,fragment=document.createDocumentFragment();
-    if(!container)return;
-    closeCardPreview();
-    let renderOrder=0;
-    for(const char of list){
+  const GRID_BATCH=24;
+  let gridList=[],gridRendered=0,gridKey='',gridObserver=null;
+  function appendGridBatch(){
+    const container=$('rdCharacterGrid'),fragment=document.createDocumentFragment(),currentId=current()?.id;
+    if(!container||gridRendered>=gridList.length)return;
+    let renderOrder=gridRendered;
+    for(const char of gridList.slice(gridRendered,gridRendered+GRID_BATCH)){
       const story=storyFor(char);
       const card=document.createElement('article');
       card.className='rd-mini-card'+(char.id===currentId?' is-current':'');
@@ -468,9 +469,18 @@
       }
       fragment.append(card);
     }
-    container.replaceChildren(fragment);
+    container.append(fragment);
+    gridRendered=renderOrder;
+    const more=$('rdGridMore');if(more){more.hidden=gridRendered>=gridList.length;more.textContent='加载更多 · '+gridRendered+'/'+gridList.length;if(!more.hidden&&gridObserver){gridObserver.unobserve(more);gridObserver.observe(more);}}
+  }
+  function renderGrid() {
+    const container=$('rdCharacterGrid'),list=available();if(!container)return;
+    const key=JSON.stringify([state.filter,state.query,list.map(char=>[char.id,char.name,char.avatar,char.tag,state.favorites.has(char.id),storyFor(char)?.chapter,storyFor(char)?.finished])]);
+    if(key!==gridKey){closeCardPreview();gridKey=key;gridList=list;gridRendered=0;container.replaceChildren();appendGridBatch();}
+    else{const id=current()?.id;container.querySelectorAll('[data-character-id]').forEach(card=>card.classList.toggle('is-current',card.dataset.characterId===id));}
     if($('rdGridCount'))$('rdGridCount').textContent=list.length+(state.filter==='stories'?' 部故事':' 位角色');
     if($('rdGridEmpty'))$('rdGridEmpty').hidden=list.length>0;
+    const more=$('rdGridMore');if(more)more.hidden=gridRendered>=gridList.length;
   }
   function render() { renderGrid(); renderHero(); }
   function attachGestures() {
@@ -557,6 +567,8 @@
   }
   function boot() {
     // Render the existing catalog before optional media controls can affect startup.
+    const more=$('rdGridMore');
+    if(more){more.addEventListener('click',appendGridBatch);if(typeof IntersectionObserver==='function'){gridObserver=new IntersectionObserver(entries=>{if(!root.hidden&&entries.some(entry=>entry.isIntersecting))appendGridBatch();},{root,rootMargin:'240px 0px'});gridObserver.observe(more);}}
     renderGrid();
     for(const key of ['rdHeroVideo','rdChatVideo']){
       const video=$(key);
@@ -596,10 +608,12 @@
     });
     root.addEventListener('pointerdown',event=>{if(activeCardPreview&&!activeCardPreview.contains(event.target))closeCardPreview();});
     root.addEventListener('keydown',event=>{if(event.key==='Escape'&&activeCardPreview){event.preventDefault();closeCardPreview(true);}});
+    let searchFrame=0;
     $('rdSearch').addEventListener('input', event => {
       state.query = event.target.value;
       state.index = 0;
-      render();
+      if(searchFrame)cancelAnimationFrame(searchFrame);
+      searchFrame=requestAnimationFrame(()=>{searchFrame=0;render();});
     });
     root.querySelectorAll('[data-role-filter]').forEach(btn => btn.addEventListener('click', () => setFilter(btn.dataset.roleFilter)));
     $('rdGoHome')?.addEventListener('click', () => switchView(true));

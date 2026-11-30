@@ -93,7 +93,7 @@ function safeAvatar(value, fallback = DEFAULT_AVATAR) {
   if (src.length <= MAX_AVATAR_DATA_LENGTH && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(src)) return src;
   // Trusted built-in narrative cover SVGs only; never accept arbitrary user-provided SVG data URIs.
   if (src.length <= MAX_AVATAR_DATA_LENGTH && src.startsWith('data:image/svg+xml;charset=utf-8,') && typeof PRESET_CHARACTERS!=='undefined' && PRESET_CHARACTERS.some(char=>char.isPreset&&char.avatarIsStoryPoster&&char.avatar===src)) return src;
-  if (/^assets\/(?:avatars\/[a-z0-9_-]+\.(?:svg|jpg|jpeg|png|webp)|role-portraits\/(?:(?:stories|originals)\/)?[a-z0-9_-]+\.webp)$/i.test(src)) return src;
+  if (/^assets\/(?:avatars\/[a-z0-9_-]+\.(?:svg|jpg|jpeg|png|webp)|role-portraits\/(?:(?:stories|originals)\/)?[a-z0-9_-]+\.(?:webp|jpg|jpeg|png))$/i.test(src)) return src;
   try {
     const url = new URL(src);
     if (url.protocol === 'https:' && !url.username && !url.password) return url.href;
@@ -251,9 +251,10 @@ function getCurrentTime() {
 function createAvatar(src, className, name) {
   const img = document.createElement('img');
   img.className = className;
-  img.src = safeAvatar(src);
-  img.alt = name + '的头像';
+  img.loading = 'lazy';
   img.decoding = 'async';
+  img.alt = name + '的头像';
+  img.src = safeAvatar(src);
   img.onerror = () => {
     img.onerror = null;
     img.src = DEFAULT_AVATAR;
@@ -325,7 +326,6 @@ function init() {
   renderChatStyleControl();
   loadDataFromStorage();
   setupEventListeners();
-  renderAvatarPicker();
   updateUserAvatarPreview();
   byId('replyLength').value = replyLength;
   byId('chatStyle').value = chatStyle;
@@ -533,7 +533,14 @@ function closeSidebar() {
   sidebarReturnFocus = null;
 }
 
+let sidebarCatalogKey = '';
 function renderSidebar() {
+  const key=JSON.stringify(characters.map(char=>[char.id,char.name,char.tag,char.avatar,char.isPreset]));
+  if(key===sidebarCatalogKey){
+    sidebar.querySelectorAll('.character-card').forEach(card=>{const active=card.dataset.characterId===activeCharacterId;card.classList.toggle('active',active);card.querySelector('.character-choice')?.setAttribute('aria-pressed',String(active));});
+    return;
+  }
+  sidebarCatalogKey=key;
   presetCharacterList.replaceChildren();
   customCharacterList.replaceChildren();
   byId('presetRoleTitle').textContent = '角色';
@@ -1067,6 +1074,7 @@ function openModal(charId = '') {
   const char = characters.find(item => item.id === charId && !item.isPreset);
   if ((!char || char.roleKind !== '3d') && window.Role2DCreator?.open) return window.Role2DCreator.open(charId);
   editingCharacterId = char?.id || '';
+  if(!presetAvatarPicker.childElementCount)renderAvatarPicker();
   createRoleForm.reset();
   byId('createRoleTitle').textContent = char ? '编辑3D角色' : '创建3D角色';
   byId('createRoleSubmitBtn').textContent = char ? '保存修改' : '创建角色';
