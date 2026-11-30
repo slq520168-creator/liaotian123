@@ -139,7 +139,7 @@ function normalizeCustomCharacter(value) {
     greeting: field('greeting', 300), personality: field('personality', CHAT_LIMITS.personality),
     avatar: safeAvatar(value.avatar),
     // Preserve only known same-template local portraits; a replacement avatar starts a new gallery.
-    portraitGallery: (()=>{const template=value.templateOrigin&&typeof PRESET_CHARACTERS!=='undefined'&&Array.isArray(PRESET_CHARACTERS)?PRESET_CHARACTERS.find(c=>c.id===value.templateOrigin):null;const allowed=rolePortraitCatalog(template,{localOnly:true});return allowed.includes(value.avatar)?[value.avatar,...allowed.filter(src=>src!==value.avatar)]:[];})(),
+    portraitGallery: (()=>{const template=value.templateOrigin&&typeof PRESET_CHARACTERS!=='undefined'&&Array.isArray(PRESET_CHARACTERS)?PRESET_CHARACTERS.find(c=>c.id===value.templateOrigin):null;const allowed=template?rolePortraitCatalog(template,{localOnly:true}):[];return allowed.includes(value.avatar)?[value.avatar,...allowed.filter(src=>src!==value.avatar)]:[];})(),
     video: typeof value.video === 'string' && /^https:\/\/[^\s]{1,900}$/i.test(value.video.trim()) ? value.video.trim() : '',
     gender: ['male', 'female', 'unspecified'].includes(value.gender) ? value.gender : 'unspecified',
     age: Number.isFinite(Number(value.age)) && Number(value.age) >= 18 ? Math.min(100, Math.floor(Number(value.age))) : 24,
@@ -329,11 +329,10 @@ function init() {
   updateUserAvatarPreview();
   byId('replyLength').value = replyLength;
   byId('chatStyle').value = chatStyle;
-  renderEmojiPicker();
-  switchCharacter(activeCharacterId, false);
+  // The initial screen is the role lobby; do not construct hidden chat history, sidebar or rewrite all saved conversations.
+  if(!byId('roleDiscovery')){renderEmojiPicker();switchCharacter(activeCharacterId,false);}
   restoreUpdateComposer();
   updateViewportHeight();
-  saveDataToStorage();
   warmReplyConnection();
   checkSiteVersion();
   document.addEventListener('visibilitychange', () => {if (!document.hidden) {warmReplyConnection(); checkSiteVersion();}});
@@ -511,6 +510,7 @@ function setupEventListeners() {
 }
 
 function openSidebar() {
+  renderSidebar();
   if (!usesSidebarDrawer()) {
     sidebar.querySelector('.character-card.active')?.scrollIntoView({block: 'nearest'});
     return;
@@ -602,15 +602,19 @@ function switchCharacter(charId, save = true) {
   };
   headerAvatar.src = safeAvatar(char.avatar);
   headerAvatar.alt = char.name + '的头像';
+  let createdHistory=false;
   if (!chatHistories[charId] || chatHistories[charId].length === 0) {
+    createdHistory=true;
     chatHistories[charId] = [{id: makeId(), sender: 'bot', text: expandRoleCardText(char.greeting,char), timestamp: getCurrentTime(), createdAt: new Date().toISOString()}];
   }
   if (!roleMemories[charId]) roleMemories[charId] = ROLE_MEMORY.normalize(null);
-  renderMessages();
-  renderQuickReplies(char);
-  renderSidebar();
-  updateComposer();
-  if (save) saveDataToStorage();
+  if(!document.body.classList.contains('role-discovery-open')){
+    if(!byId('emojiPicker')?.childElementCount)renderEmojiPicker();
+    renderMessages();renderQuickReplies(char);
+    if(sidebarCatalogKey||!usesSidebarDrawer())renderSidebar();
+    updateComposer();
+  }
+  if(save){if(createdHistory)saveDataToStorage();else try{localStorage.setItem('liaotian_active_char',charId)}catch{}}
 }
 
 function cancelReply(charId) {
@@ -655,7 +659,7 @@ function sendPortraitMessage(requestedPath=null){
   if(!char||!addPortraitMessage(char,requestedPath))return false;
   renderMessages();updateComposer();return true;
 }
-function appendMessageToDOM(msg, char) {
+function appendMessageToDOM(msg, char, target=messagesDiv) {
   const row = document.createElement('div');
   row.className = 'message-row ' + msg.sender;
   row.dataset.messageId = msg.id || '';
@@ -678,7 +682,7 @@ function appendMessageToDOM(msg, char) {
     bubble.classList.add('role-image-bubble');
     const open=document.createElement('button');
     open.type='button';open.className='role-message-image-open';open.setAttribute('aria-label','放大'+char.name+'的相册图片');
-    const img=document.createElement('img');img.src=msg.imagePath;img.alt=char.name+'的相册图片';img.loading='lazy';img.decoding='async';
+    const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt=char.name+'的相册图片';img.src=msg.imagePath;
     img.addEventListener('error',()=>{open.hidden=true;caption.textContent='相册图片暂不可用';},{once:true});
     open.append(img);open.addEventListener('click',()=>window.RoleDiscovery?.openPortrait?.(char.id,msg.imagePath));
     const caption=document.createElement('span');caption.className='role-image-caption';caption.textContent='角色相册';
@@ -691,15 +695,26 @@ function appendMessageToDOM(msg, char) {
   content.append(bubble, time);
   if(msg.sender==='bot'&&msg.id&&!msg.id.startsWith('stream_')&&!validPortraitMessage(msg,char)&&window.RoleVoiceStage){const read=document.createElement('button');read.type='button';read.className='role-reply-read';read.textContent='朗读';read.setAttribute('aria-label','朗读这条回复');read.addEventListener('click',()=>window.RoleVoiceStage.read(msg.text,char));content.appendChild(read);}
   row.appendChild(content);
-  messagesDiv.appendChild(row);
+  target.appendChild(row);return row;
 }
 
+let messageRenderRole='',messageRenderRows=new Map();
 function renderMessages() {
-  messagesDiv.replaceChildren();
+  if(document.body.classList.contains('role-discovery-open'))return;
   const char = characters.find(item => item.id === activeCharacterId);
   if (!char) return;
-  const job = pendingReplies.get(char.id);
-  (chatHistories[char.id] || []).forEach(msg => {if (!job?.revealing || msg.id !== job.finalMessageId) appendMessageToDOM(msg, char);});
+  const job = pendingReplies.get(char.id),identity=JSON.stringify([char.id,char.avatar,userAvatar]);
+  if(messageRenderRole!==identity){messageRenderRole=identity;messageRenderRows.clear();messagesDiv.replaceChildren();}
+  const next=new Map(),ordered=[];const staging=document.createDocumentFragment();
+  for(const msg of chatHistories[char.id]||[]){
+    if(job?.revealing&&msg.id===job.finalMessageId)continue;
+    const key=String(msg.id||''),stamp=JSON.stringify([msg.sender,msg.text,msg.timestamp,msg.kind,msg.imagePath]),old=messageRenderRows.get(key);
+    const row=key&&old?.stamp===stamp?old.row:appendMessageToDOM(msg,char,staging);
+    if(key)next.set(key,{stamp,row});ordered.push(row);
+  }
+  const keep=new Set(ordered);for(const row of [...messagesDiv.children])if(!keep.has(row))row.remove();
+  let cursor=messagesDiv.firstElementChild;for(const row of ordered){if(row!==cursor)messagesDiv.insertBefore(row,cursor);cursor=row.nextElementSibling;}
+  messageRenderRows=next;
   if (job?.text) appendMessageToDOM({id: job.finalMessageId || 'stream_' + char.id, sender: 'bot', text: job.text}, char);
   else if (job) renderTypingIndicator(char);
   const failure = replyErrors.get(char.id);

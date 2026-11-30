@@ -2,6 +2,8 @@
   'use strict';
   const root = document.getElementById('roleDiscovery');
   if (!root) return;
+  const embeddedIM=window.parent!==window&&new URLSearchParams(location.search).get('embed')==='im';
+  const notifyIM=(type,fields={})=>{if(embeddedIM)window.parent.postMessage({type,...fields},'https://youxuansi.online');};
   const $ = id => document.getElementById(id);
   const FAV_KEY = 'sirole_favorites_v1';
   // No retired 3D MP4 clips; only explicit real character videos.
@@ -185,7 +187,7 @@
     if(!showLobby)window.RoleStory?.render?.();
     if (updateHistory) {
       const target = showLobby ? '#discover' : '#chat';
-      if (location.hash !== target) history.pushState({siroleView: showLobby ? 'discover' : 'chat'}, '', target);
+      if (location.hash !== target){const route={siroleView:showLobby?'discover':'chat'};if(embeddedIM)history.replaceState(route,'',target);else history.pushState(route,'',target);}
     }
   }
   function syncBackdrop() {
@@ -548,8 +550,9 @@
     if(photoResume==='rdHeroVideo'&&!root.hidden)renderHero();if(photoResume==='rdChatVideo'&&root.hidden)syncBackdrop();photoResume=null;
   }
   function boot() {
-    // Render the existing catalog before optional media controls can affect startup.
+    // Render the canonical catalog once; subsequent switches preserve existing card nodes.
     renderGrid();
+    if(embeddedIM){const report=()=>notifyIM('im:role-focus',{focused:!!document.activeElement?.matches?.('input:not([type=button]),textarea,select,[contenteditable=true]')});document.addEventListener('focusin',report);document.addEventListener('focusout',()=>requestAnimationFrame(report));window.addEventListener('pagehide',()=>notifyIM('im:role-focus',{focused:false}),{once:true});}
     for(const key of ['rdHeroVideo','rdChatVideo']){
       const video=$(key);
       video?.addEventListener('error',event=>{if(event.target.dataset.source)videoFailed.add(event.target.dataset.source);stopVideo(event.target);});
