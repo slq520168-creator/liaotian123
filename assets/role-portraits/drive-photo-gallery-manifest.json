@@ -1,0 +1,45 @@
+{
+  "source": "User-supplied Google Drive character artwork; fictional visual reference only. No real-person identity claim.",
+  "roles": {
+    "chunhe": [
+      {
+        "path": "assets/role-portraits/drive-chunhe-1.jpg",
+        "gitBlob": "3106f25fbe4cf6b34eb0527dacef6b4936b57e1a",
+        "sourceFile": "IMG_2902.JPG",
+        "style": "秋日休闲"
+      },
+      {
+        "path": "assets/role-portraits/drive-chunhe-2.jpg",
+        "gitBlob": "fa4897e83f2534172a85cdb2e9778469f6c1611d",
+        "sourceFile": "IMG_2907.JPG",
+        "style": "阅读日常"
+      },
+      {
+        "path": "assets/role-portraits/drive-chunhe-3.jpg",
+        "gitBlob": "5307f6de8b0c2b4d9522886810df1b3c35e51e35",
+        "sourceFile": "IMG_2908.JPG",
+        "style": "街头蓝裙"
+      }
+    ],
+    "haiyu": [
+      {
+        "path": "assets/role-portraits/drive-haiyu-1.jpg",
+        "gitBlob": "45e2d8cad4162fab3cef048a7c289a3bdf25111d",
+        "sourceFile": "IMG_2905.JPG",
+        "style": "海边白裙"
+      },
+      {
+        "path": "assets/role-portraits/drive-haiyu-2.jpg",
+        "gitBlob": "9fdb38b3be8e4e45c5bde32218af7edd52ceb55c",
+        "sourceFile": "IMG_2900.JPG",
+        "style": "乡间旅行"
+      },
+      {
+        "path": "assets/role-portraits/drive-haiyu-3.jpg",
+        "gitBlob": "057b9bb3d325157a4683387285e52ca9d8811b56",
+        "sourceFile": "IMG_2904.JPG",
+        "style": "书店休闲"
+      }
+    ]
+  }
+}
