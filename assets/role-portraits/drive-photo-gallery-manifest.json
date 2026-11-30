@@ -19,6 +19,18 @@
         "gitBlob": "5307f6de8b0c2b4d9522886810df1b3c35e51e35",
         "sourceFile": "IMG_2908.JPG",
         "style": "街头蓝裙"
+      },
+      {
+        "path": "assets/role-portraits/drive-chunhe-4.jpg",
+        "gitBlob": "2d71ff5af76353f12b4ec3debd151ff4315c0bfc",
+        "sourceFile": "IMG_2901.JPG",
+        "style": "白色编发"
+      },
+      {
+        "path": "assets/role-portraits/drive-chunhe-5.jpg",
+        "gitBlob": "5f5a027b0c99b7bb7e348b0cebfec2f54db817d6",
+        "sourceFile": "IMG_2906.JPG",
+        "style": "室内咖啡"
       }
     ],
     "haiyu": [
@@ -39,6 +51,96 @@
         "gitBlob": "057b9bb3d325157a4683387285e52ca9d8811b56",
         "sourceFile": "IMG_2904.JPG",
         "style": "书店休闲"
+      },
+      {
+        "path": "assets/role-portraits/drive-haiyu-4.jpg",
+        "gitBlob": "1b6288c1b175b8e72558bfc917ddc58b1f1289af",
+        "sourceFile": "IMG_2903.JPG",
+        "style": "都市夜景"
+      }
+    ],
+    "moran": [
+      {
+        "path": "assets/role-portraits/drive-moran-1.jpg",
+        "gitBlob": "8107d902195b5b95d6777c4748f6851feeffbe89",
+        "sourceFile": "IMG_2928.JPG",
+        "style": "黑色晚礼服"
+      },
+      {
+        "path": "assets/role-portraits/drive-moran-2.jpg",
+        "gitBlob": "1133d1091efebf922ec631656b0b721a70d01166",
+        "sourceFile": "IMG_2929.JPG",
+        "style": "中式旗袍"
+      },
+      {
+        "path": "assets/role-portraits/drive-moran-3.jpg",
+        "gitBlob": "70dcc5cf9780ccc0672741d85fe4fe1fa6fe2bda",
+        "sourceFile": "IMG_2930.JPG",
+        "style": "网球运动"
+      },
+      {
+        "path": "assets/role-portraits/drive-moran-4.jpg",
+        "gitBlob": "43ecfc06b16f951d7058d43231a11ba3dacacc01",
+        "sourceFile": "IMG_2931.JPG",
+        "style": "都市大衣"
+      }
+    ],
+    "mintian": [
+      {
+        "path": "assets/role-portraits/drive-mintian-1.jpg",
+        "gitBlob": "28a24ad395bb86f810468ea34ba3405b72d67190",
+        "sourceFile": "IMG_2919.JPG",
+        "style": "街头薄荷绿"
+      },
+      {
+        "path": "assets/role-portraits/drive-mintian-2.jpg",
+        "gitBlob": "d13664d5c311075e963eb297138d40a00a510732",
+        "sourceFile": "IMG_2920.JPG",
+        "style": "休闲卫衣"
+      },
+      {
+        "path": "assets/role-portraits/drive-mintian-3.jpg",
+        "gitBlob": "d71980fbb6904fb871eed3ebaa69101fe96eb1fb",
+        "sourceFile": "IMG_2933.JPG",
+        "style": "室内层次搭配"
+      },
+      {
+        "path": "assets/role-portraits/drive-mintian-4.jpg",
+        "gitBlob": "4db062182877403a33909583c11ad1a9e9a503f8",
+        "sourceFile": "IMG_2934.JPG",
+        "style": "针织休闲"
+      },
+      {
+        "path": "assets/role-portraits/drive-mintian-5.jpg",
+        "gitBlob": "d592705b731f4c248e90b49f0047ff4543a434ee",
+        "sourceFile": "IMG_2936.JPG",
+        "style": "运动休闲"
+      }
+    ],
+    "sakuran": [
+      {
+        "path": "assets/role-portraits/drive-sakuran-1.jpg",
+        "gitBlob": "c58a2e00cc562b36ff0794c1af35b5216cabfab9",
+        "sourceFile": "IMG_2372.JPG",
+        "style": "秋日和服"
+      },
+      {
+        "path": "assets/role-portraits/drive-sakuran-2.jpg",
+        "gitBlob": "b25eb86069a3867d0bb849f2a91c8fc43cbea4f5",
+        "sourceFile": "IMG_2374.JPG",
+        "style": "雪山滑雪"
+      },
+      {
+        "path": "assets/role-portraits/drive-sakuran-3.jpg",
+        "gitBlob": "1566d2b455f9245462c57b9f10913c9ca4aadcd4",
+        "sourceFile": "IMG_2370.JPG",
+        "style": "书店主题服装"
+      },
+      {
+        "path": "assets/role-portraits/drive-sakuran-4.jpg",
+        "gitBlob": "5c37bfeb0e4c6186055917b2d3de46e128c6996a",
+        "sourceFile": "IMG_2368.JPG",
+        "style": "樱花街景主题服装"
       }
     ]
   }
