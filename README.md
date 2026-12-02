@@ -1,4 +1,4 @@
-> **新增原创创作工作台**：[角色聊天 / 人物大小图 / 系统语音 / 本机过场动画](studio/index.html)。使用限频免费接口，不含色情功能，不自动付款；保留原有 3D 入口和本机数据。完整能力与边界见 [免费工作台说明](docs/free-studio.md)。
+> **正式入口：[sirole.vip](https://sirole.vip/)**（Cloudflare Workers）。旧 Render 入口与独立 `/studio/index.html` 已退出推广范围；统一使用正式站现有角色大厅与创作功能，不恢复旧工作台或旧后台。
 
 <div align="center">
 
@@ -10,13 +10,13 @@
 
 成年情感聊天 · 6位女性 / 6位男性 · 自建角色 · 长文与表情 · 相处记忆
 
-[打开聊天](https://juese.onrender.com) · [在线说明书](https://juese.onrender.com/docs/index.html) · [PPT说明书](docs/character-chat-guide.pptx) · [新角色模板](roles/new-role.role.json)
+[打开聊天](https://sirole.vip) · [在线说明书](https://sirole.vip/docs/index.html) · [PPT说明书](docs/character-chat-guide.pptx) · [新角色模板](roles/new-role.role.json)
 
 </div>
 
 ## 添加到手机桌面
 
-iPhone / iPad：在 Safari 打开[聊天首页](https://juese.onrender.com)，点分享 → 添加到主屏幕。安卓：打开首页，在浏览器菜单中选择安装应用或添加到主屏幕。桌面名称为“角色聊天”，使用玫瑰粉对话心形图标，打开后进入独立聊天窗口。
+iPhone / iPad：在 Safari 打开[聊天首页](https://sirole.vip)，点分享 → 添加到主屏幕。安卓：打开首页，在浏览器菜单中选择安装应用或添加到主屏幕。桌面名称为“角色聊天”，使用玫瑰粉对话心形图标，打开后进入独立聊天窗口。
 
 已经添加过旧快捷方式的设备，可移除旧图标后重新添加。移除桌面图标即可，保留浏览器中的网站数据。
 
@@ -138,7 +138,7 @@ flowchart TD
   <img src="docs/images/tablet-chat.png" width="360" alt="平板聊天界面：左侧角色列表，右侧聊天与输入区" />
 </p>
 
-上图为平板竖屏界面；手机与电脑截图在本页前面。更多头像、人设、备份和创建角色的操作截图见[在线图文说明书](https://juese.onrender.com/docs/index.html)。
+上图为平板竖屏界面；手机与电脑截图在本页前面。更多头像、人设、备份和创建角色的操作截图见[在线图文说明书](https://sirole.vip/docs/index.html)。
 
 [完整操作说明](docs/user-guide.md)覆盖头像、长文、人设、记忆、备份和快捷键。网页版说明书适合手机阅读，PPT可编辑并用于介绍项目。
 
@@ -156,7 +156,7 @@ python3 -m http.server 8000
 
 唯一接口配置入口是 **[config/app.js](config/app.js)**。自己的部署填写自己的兼容接口地址，API密钥放在后台。当前默认地址供本站演示使用，可用性和配额由运营方与上游决定。
 
-[部署指南](docs/deployment.md)包含Render静态部署、Supabase后台、接口请求与流式协议、配置验证和上线检查。[架构说明](docs/architecture.md)解释数据保存、上下文预算和回复冗余。
+正式部署使用 `wrangler.jsonc` 与 `worker.js`，通过现有 Cloudflare 构建发布；执行 `npm ci`、`npm test`、`npm run cf:check`，不使用 Render 或 Supabase。旧部署指南仅供历史参考。[架构说明](docs/architecture.md)解释数据保存、上下文预算和回复冗余。
 
 | 维护内容 | 唯一入口 |
 | --- | --- |
@@ -167,7 +167,7 @@ python3 -m http.server 8000
 | 明确记忆和相处偏好 | `memory.js` |
 | 聊天、头像与备份 | `app.js` |
 | 手机、平板与电脑样式 | `styles.css` |
-| 本站模型接口参考实现 | `supabase/functions/role-chat-fast/index.ts` |
+| 正式同源模型接口 | `worker.js` |
 
 ## 参与改进
 
