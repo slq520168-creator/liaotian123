@@ -15,6 +15,7 @@ body.role-discovery-open .app-container{visibility:hidden;pointer-events:none}
   outline:2px solid #bd90ff;outline-offset:3px
 }
 .rd-container{width:min(1160px,100% - 44px);margin-inline:auto}
+.rd-featured{display:contents}
 .rd-nav{
   display:flex;align-items:center;justify-content:space-between;gap:16px;
   padding-top:max(18px,env(safe-area-inset-top));padding-bottom:17px;
@@ -205,7 +206,17 @@ body.role-discovery-open .app-container{visibility:hidden;pointer-events:none}
 .rd-hero-scene:empty,.rd-hero-traits:empty{display:none}
 .rd-hero-traits{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin-top:6px}
 .rd-hero-traits span{font-size:10px;line-height:1.3;padding:4px 8px;border-radius:6px;background:#ffffff0c;border:1px solid #ffffff21;color:#e8d9f3}
-@media(min-width:990px){.rd-container{width:min(1190px,100% - 52px)}.rd-intro{padding-top:8px;padding-bottom:15px}.rd-card{max-height:480px;aspect-ratio:.9}.rd-deck{max-width:400px}.rd-mini-card{min-height:0}}
+@media(min-width:990px){
+ .rd-container{width:calc(100% - 52px);max-width:1540px;display:grid;grid-template-columns:minmax(290px,1fr) minmax(0,2fr);column-gap:clamp(20px,3vw,46px);align-items:start}
+ .rd-nav{grid-column:1/-1}
+ .rd-featured{display:block;position:sticky;top:14px;min-width:0}
+ .rd-intro{padding-top:8px;padding-bottom:15px}
+ .rd-card{max-height:min(48dvh,480px);aspect-ratio:.9}
+ .rd-deck{max-width:400px}
+ .rd-gallery{width:100%;max-width:none;min-width:0;border-top:0;border-left:1px solid #211d2c;padding:12px 0 40px clamp(18px,2.5vw,34px);margin:0}
+ .rd-character-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,174px),1fr))}
+ .rd-mini-card{min-height:0}
+}
 @media(max-width:960px){.rd-character-grid{gap:12px}.rd-mini-card{min-height:0}.rd-mini-details{min-width:0}.rd-mini-details strong{font-size:20px}}
 @media(max-width:670px){
   .rd-character-grid{gap:9px}

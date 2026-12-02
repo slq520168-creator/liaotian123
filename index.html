@@ -16,9 +16,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261003-logo1">
   <link rel="manifest" href="manifest.webmanifest?v=20261003-logo1">
   <link rel="stylesheet" href="styles.css?v=20261124-role2d79">
-  <link rel="stylesheet" href="role-discovery.css?v=20261125-role2d82">
+  <link rel="stylesheet" href="role-discovery.css?v=20261202-desktop">
   <link rel="stylesheet" href="role-story.css?v=20261124-create3d68">
-  <link rel="stylesheet" href="role-chat-immersive.css?v=20261124-role2d79">
+  <link rel="stylesheet" href="role-chat-immersive.css?v=20261202-desktop">
   <link rel="stylesheet" href="role-voice-stage.css?v=20261125-role2d90">
   <link rel="stylesheet" href="role-2d-creator.css?v=20261125-voice01">
 </head>
@@ -130,32 +130,34 @@
         <div class="rd-brand"><img class="rd-brand-mark" src="assets/brand/logo-96.png" width="35" height="35" alt=""><span class="rd-brand-text">IM角色</span></div>
         <div class="rd-nav-actions"><button type="button" class="rd-header-button rd-primary" id="rdCreateRole">＋ 创建角色</button></div>
       </nav>
-      <div class="rd-intro">
-        <h1>发现角色</h1>
-      </div>
-      <div class="rd-stage">
-        <div class="rd-deck">
-          <span class="rd-deck-counter" id="rdDeckCounter" aria-label="当前角色序号">01 / 124</span>
-          <div class="rd-fan" id="rdFan">
-            <div class="rd-fan-side rd-fan-left" id="rdFanPrevious" aria-hidden="true" hidden><img alt="" draggable="false" decoding="async"></div>
-            <div class="rd-fan-side rd-fan-right" id="rdFanNext" aria-hidden="true" hidden><img alt="" draggable="false" decoding="async"></div>
-            <div class="rd-card" id="rdHeroCard" role="button" tabindex="0" aria-label="选择角色，左右滑动切换">
-            <img id="rdHeroPortrait" src="assets/role-portraits/luoyan.webp" alt="当前角色形象" fetchpriority="high" decoding="async">
-            <video id="rdHeroVideo" class="rd-character-video" aria-label="角色视频预览" loop muted playsinline preload="none" hidden></video>
-            <button class="rd-photo-button rd-hero-photo" id="rdHeroPhoto" type="button" aria-label="查看完整人物图片">⤢</button>
+      <div class="rd-featured">
+        <div class="rd-intro">
+          <h1>发现角色</h1>
+        </div>
+        <div class="rd-stage">
+          <div class="rd-deck">
+            <span class="rd-deck-counter" id="rdDeckCounter" aria-label="当前角色序号">01 / 124</span>
+            <div class="rd-fan" id="rdFan">
+              <div class="rd-fan-side rd-fan-left" id="rdFanPrevious" aria-hidden="true" hidden><img alt="" draggable="false" decoding="async"></div>
+              <div class="rd-fan-side rd-fan-right" id="rdFanNext" aria-hidden="true" hidden><img alt="" draggable="false" decoding="async"></div>
+              <div class="rd-card" id="rdHeroCard" role="button" tabindex="0" aria-label="选择角色，左右滑动切换">
+              <img id="rdHeroPortrait" src="assets/role-portraits/luoyan.webp" alt="当前角色形象" fetchpriority="high" decoding="async">
+              <video id="rdHeroVideo" class="rd-character-video" aria-label="角色视频预览" loop muted playsinline preload="none" hidden></video>
+              <button class="rd-photo-button rd-hero-photo" id="rdHeroPhoto" type="button" aria-label="查看完整人物图片">⤢</button>
+              </div>
+            </div>
+            <div class="rd-card-info" id="rdHeroInfo"><div class="rd-card-title"><strong id="rdHeroName">罗烟</strong><span class="rd-age" id="rdHeroAge">29</span><span class="rd-character-tag" id="rdHeroTag">爵士歌手</span></div><span class="rd-hero-scene" id="rdHeroScene"></span><div class="rd-hero-traits" id="rdHeroTraits"></div><p class="rd-card-bio" id="rdHeroBio"></p></div>
+            <div id="rdHeroEmpty" class="rd-card-empty" hidden>没有找到对应角色，试试其他筛选条件。</div>
+            <div class="rd-control-row" id="rdHeroControls" aria-label="切换与收藏角色">
+              <button id="rdPrevious" type="button" class="rd-control" aria-label="上一个角色">‹</button>
+              <button id="rdFavorite" type="button" class="rd-control rd-favorite" aria-label="收藏当前角色" aria-pressed="false">♥</button>
+              <button id="rdNext" type="button" class="rd-control" aria-label="下一个角色">›</button>
             </div>
           </div>
-          <div class="rd-card-info" id="rdHeroInfo"><div class="rd-card-title"><strong id="rdHeroName">罗烟</strong><span class="rd-age" id="rdHeroAge">29</span><span class="rd-character-tag" id="rdHeroTag">爵士歌手</span></div><span class="rd-hero-scene" id="rdHeroScene"></span><div class="rd-hero-traits" id="rdHeroTraits"></div><p class="rd-card-bio" id="rdHeroBio"></p></div>
-          <div id="rdHeroEmpty" class="rd-card-empty" hidden>没有找到对应角色，试试其他筛选条件。</div>
-          <div class="rd-control-row" id="rdHeroControls" aria-label="切换与收藏角色">
-            <button id="rdPrevious" type="button" class="rd-control" aria-label="上一个角色">‹</button>
-            <button id="rdFavorite" type="button" class="rd-control rd-favorite" aria-label="收藏当前角色" aria-pressed="false">♥</button>
-            <button id="rdNext" type="button" class="rd-control" aria-label="下一个角色">›</button>
-          </div>
         </div>
+        <button id="rdStartChat" class="rd-cta" type="button">开始聊天</button>
+        <p class="rd-hint">左右滑动切换角色 · 点击人物开启对话</p>
       </div>
-      <button id="rdStartChat" class="rd-cta" type="button">开始聊天</button>
-      <p class="rd-hint">左右滑动切换角色 · 点击人物开启对话</p>
       <section class="rd-gallery" aria-label="探索所有角色">
         <div class="rd-gallery-title"><h2>探索角色</h2><span id="rdGridCount">128 位角色</span></div>
         <label class="rd-search-wrap" for="rdSearch"><span aria-hidden="true">⌕</span><input id="rdSearch" class="rd-search" type="search" placeholder="搜索名字、性格、身份或故事" autocomplete="off" maxlength="80"></label>

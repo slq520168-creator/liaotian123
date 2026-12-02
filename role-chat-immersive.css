@@ -128,11 +128,33 @@ body.role-chat-immersive #avatarUploadStatus{color:#e7c8ef}
 #roleDiscovery .rd-character-video[hidden]{display:none!important}
 @media(min-width:800px){
  body.role-chat-immersive .app-container{max-width:none!important}
- body.role-chat-immersive .sidebar{display:none!important}
+ body.role-chat-immersive .sidebar{display:none}
  body.role-chat-immersive .chat-main>.rd-live-reply{left:auto;right:clamp(28px,7vw,110px);margin:0;width:min(440px,38vw)}
  body.role-chat-immersive .chat-main>.messages-container{max-width:840px;margin-inline:auto}
  body.role-chat-immersive .chat-main>.input-container,
  body.role-chat-immersive .chat-main>.role-human-stage.active~.input-container{padding-left:max(20px,calc((100% - 760px)/2))!important;padding-right:max(20px,calc((100% - 760px)/2))!important}
+}
+@media(min-width:990px){
+ body.role-chat-immersive .sidebar{
+  display:flex;flex:0 0 clamp(208px,19vw,286px);min-width:0;background:#151020;border-color:#30243f;
+  --text-main:#f6f0ff;--text-muted:#bdafd0;--border-color:#30243f;--bg-card:#151020
+ }
+ body.role-chat-immersive .chat-main{
+  display:grid;grid-template-columns:minmax(0,1.65fr) minmax(220px,1fr);
+  grid-template-rows:auto minmax(0,1fr) auto
+ }
+ body.role-chat-immersive .chat-main>.rd-chat-scene{
+  position:relative;grid-area:1/2/4/3;border-left:1px solid #30243f
+ }
+ body.role-chat-immersive .chat-main>.chat-header{grid-area:1/1/2/2;min-width:0}
+ body.role-chat-immersive .chat-main>.messages-container{grid-area:2/1/3/2;min-width:0;max-width:none;margin:0}
+ body.role-chat-immersive .chat-main>.input-container{grid-area:3/1/4/2;min-width:0}
+ body.role-chat-immersive.rd-scene-only .chat-main>.rd-chat-scene{grid-area:1/1/4/3;border-left:0}
+ body.role-chat-immersive.rd-scene-only .chat-main>.chat-header{grid-column:1/-1}
+ body.role-chat-immersive.rd-scene-only .chat-main>.input-container{grid-column:1/-1}
+ body.role-chat-immersive.rd-scene-only .chat-main>.rd-live-reply:not([hidden]){
+  grid-area:2/1/3/3;align-self:end;justify-self:center;width:min(540px,85%);margin:0 0 12px
+ }
 }
 @media(max-width:767px){
  body.role-chat-immersive .chat-main>.rd-live-reply{bottom:calc(151px + env(safe-area-inset-bottom));max-height:min(28dvh,190px)}
